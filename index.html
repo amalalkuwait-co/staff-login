@@ -58,13 +58,13 @@ input{height:52px;border:1px solid #8a9795;border-radius:12px;padding:0 14px;fon
 const API='https://script.google.com/macros/s/AKfycby7uZAYudZdm8Kh9fR7RDAox70TMyiOldkfK5g2zFXZ_4-rvhd8e8ISRluGUZCDn4kdhw/exec';
 const T={
 ar:{h:'دخول الموظفين',p:'ادخل على طلبات الموظفين ببصمتك.',go:'الدخول بالبصمة / Face ID',first:'أول مرة؟ فعّل البصمة',no:'الرقم الوظيفي (أو الإيميل للموارد البشرية)',pin:'الرقم السري',next:'متابعة',back:'رجوع',mk:'فعّل البصمة على هذا الجهاز',app:'الدخول بالرقم السري',
- hf:'تفعيل البصمة',pf:'أدخل رقمك السري مرة واحدة فقط، بعدها تدخل بالبصمة. لا تفعّلها على جهاز يستخدمه غيرك.',hm:'أهلاً {n}',pm:'باقي خطوة واحدة: اضغط الزر وأكّد ببصمتك أو وجهك.',wait:'لحظة…',open:'جاري فتح التطبيق…',
+ hf:'تفعيل البصمة',pf:'أدخل رقمك السري مرة واحدة فقط، بعدها تدخل بالبصمة. لا تفعّلها على جهاز يستخدمه غيرك.',hm:'أهلاً {n}',pm:'باقي خطوة واحدة: اضغط الزر وأكّد ببصمتك أو وجهك.',wait:'لحظة…',open:'انتظر قليلاً، جاري الدخول…',
  net:'ما قدرنا نتصل. تأكد من الإنترنت وحاول مرة ثانية.',cancel:'ما اكتملت البصمة. حاول مرة ثانية، أو فعّلها إذا كانت أول مرة.',cancelMk:'ما اكتمل التفعيل. اضغط الزر وحاول مرة ثانية.',dup:'البصمة مفعّلة على هذا الجهاز من قبل. ارجع واضغط الدخول بالبصمة.',no1:'هذا المتصفح لا يدعم البصمة. افتح الصفحة من Safari أو Chrome، أو ادخل بالرقم السري.',fill:'اكتب رقمك الوظيفي ورقمك السري'},
 en:{h:'Staff sign-in',p:'Open Employee Requests with your fingerprint.',go:'Sign in with fingerprint / Face ID',first:'First time? Set up fingerprint',no:'Employee number (or email for HR)',pin:'PIN',next:'Continue',back:'Back',mk:'Set up on this device',app:'Sign in with PIN',
- hf:'Set up fingerprint',pf:'Enter your PIN once. After that you sign in with your fingerprint. Do not set it up on a shared device.',hm:'Hello {n}',pm:'One step left: tap the button and confirm with your fingerprint or face.',wait:'One moment…',open:'Opening the app…',
+ hf:'Set up fingerprint',pf:'Enter your PIN once. After that you sign in with your fingerprint. Do not set it up on a shared device.',hm:'Hello {n}',pm:'One step left: tap the button and confirm with your fingerprint or face.',wait:'One moment…',open:'Please wait, signing in…',
  net:'Could not connect. Check your internet and try again.',cancel:'Not completed. Try again, or set it up if this is your first time.',cancelMk:'Setup was not completed. Tap the button to try again.',dup:'This device is already set up. Go back and sign in with your fingerprint.',no1:'This browser does not support fingerprint sign-in. Use Safari or Chrome, or sign in with your PIN.',fill:'Enter your employee number and PIN'},
 hi:{h:'कर्मचारी लॉगिन',p:'फ़िंगरप्रिंट से कर्मचारी अनुरोध ऐप खोलें।',go:'फ़िंगरप्रिंट / Face ID से लॉगिन',first:'पहली बार? फ़िंगरप्रिंट चालू करें',no:'कर्मचारी नंबर (HR के लिए ईमेल)',pin:'पिन',next:'आगे बढ़ें',back:'वापस',mk:'इस डिवाइस पर चालू करें',app:'पिन से लॉगिन',
- hf:'फ़िंगरप्रिंट चालू करें',pf:'पिन केवल एक बार डालें, फिर फ़िंगरप्रिंट से लॉगिन करें। साझा डिवाइस पर चालू न करें।',hm:'नमस्ते {n}',pm:'एक कदम बाकी: बटन दबाएँ और फ़िंगरप्रिंट या चेहरे से पुष्टि करें।',wait:'एक क्षण…',open:'ऐप खुल रहा है…',
+ hf:'फ़िंगरप्रिंट चालू करें',pf:'पिन केवल एक बार डालें, फिर फ़िंगरप्रिंट से लॉगिन करें। साझा डिवाइस पर चालू न करें।',hm:'नमस्ते {n}',pm:'एक कदम बाकी: बटन दबाएँ और फ़िंगरप्रिंट या चेहरे से पुष्टि करें।',wait:'एक क्षण…',open:'कृपया रुकें, लॉगिन हो रहा है…',
  net:'कनेक्ट नहीं हो सका। इंटरनेट जाँचें और फिर कोशिश करें।',cancel:'पूरा नहीं हुआ। फिर कोशिश करें, या पहली बार हो तो चालू करें।',cancelMk:'चालू नहीं हुआ। बटन दबाकर फिर कोशिश करें।',dup:'यह डिवाइस पहले से चालू है। वापस जाकर फ़िंगरप्रिंट से लॉगिन करें।',no1:'यह ब्राउज़र फ़िंगरप्रिंट का समर्थन नहीं करता। Safari या Chrome इस्तेमाल करें, या पिन से लॉगिन करें।',fill:'कर्मचारी नंबर और पिन डालें'}};
 const $=i=>document.getElementById(i);
 let lang='ar',view='home',busy='',err='',login=null,enr=null;
@@ -107,6 +107,7 @@ async function signIn(){
   let k;
   try{k=await navigator.credentials.get({publicKey:{challenge:dec(c.challenge),rpId:c.rpId,userVerification:'required',timeout:120000}})}
   catch(e){prep();return set('','cancel')}
+  set('open');
   const r=k.response,o=await post({action:'login',credId:enc(k.rawId),clientData:enc(r.clientDataJSON),authData:enc(r.authenticatorData),sig:enc(r.signature)});
   open(o.go);
  }catch(e){set('',e.message);prep()}
@@ -128,6 +129,7 @@ async function make(){
    authenticatorSelection:{residentKey:'required',requireResidentKey:true,userVerification:'required'}}});
  }catch(e){return set('',e&&e.name==='InvalidStateError'?'dup':'cancelMk')}
  try{
+  set('open');
   const r=k.response,o=await post({action:'enrollFinish',credId:enc(k.rawId),clientData:enc(r.clientDataJSON),authData:enc(r.getAuthenticatorData()),pub:enc(r.getPublicKey()),alg:r.getPublicKeyAlgorithm()});
   open(o.go);
  }catch(e){view='form';enr=null;set('',e.message)}
